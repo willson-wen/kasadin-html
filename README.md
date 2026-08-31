@@ -43,13 +43,13 @@
 ### Claude Code
 
 ```bash
-git clone https://github.com/<你的用户名>/kasadin-html.git ~/.claude/skills/kasadin-html
+git clone https://github.com/willson-wen/kasadin-html.git ~/.claude/skills/kasadin-html
 ```
 
 ### Codex
 
 ```bash
-git clone https://github.com/<你的用户名>/kasadin-html.git ~/.codex/skills/kasadin-html
+git clone https://github.com/willson-wen/kasadin-html.git ~/.codex/skills/kasadin-html
 ```
 
 ## 使用
