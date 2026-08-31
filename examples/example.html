@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kasadin-html · 单页分享文档示例</title>
+  <style>
+/* kasadin-html design system v1 */
+/* 近白底 · 深灰字 · 淡蓝纸感 · 拟真 UI · 2-3 屏完成 */
+
+/* ========== Reset & Base ========== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Typography */
+  --font-body: 'Inter', 'Noto Sans SC', 'PingFang SC', system-ui, sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', Menlo, monospace;
+  --text-base: 16px;
+  --text-sm: 14px;
+  --text-xs: 14px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+  --text-3xl: 36px;
+  --leading: 1.85;
+  --leading-tight: 1.4;
+  --tracking: 0.02em;
+
+  /* 粉雾蓝 palette（唯一主题色） */
+  --c-bg: #fbfcff;
+  --c-text: #1d2533;
+  --c-text-2: #566273;
+  --c-text-3: #8b98aa;
+  --c-border: #e1e9f3;
+  --c-border-light: #ecf1f7;
+  --c-surface: #f3f7fc;
+  --c-surface-warm: #f7f9fc;
+  --c-accent: #6e8fb6;
+  --c-accent-strong: #45698f;
+  --c-accent-soft: #e7eff9;
+  --c-white: #ffffff;
+  --c-illo: #dceaf8;
+  --c-hl: #c9ddf3;
+  --c-glow: rgba(215, 228, 245, 0.76);
+
+  /* Spacing */
+  --sp-xs: 4px;
+  --sp-sm: 8px;
+  --sp-md: 16px;
+  --sp-lg: 24px;
+  --sp-xl: 40px;
+  --sp-2xl: 64px;
+  --sp-3xl: 96px;
+
+  /* Radius */
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-full: 999px;
+
+  /* Grid texture */
+  --grid-color: rgba(76, 110, 150, 0.06);
+  --grid-size: 32px;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading);
+  letter-spacing: var(--tracking);
+  color: var(--c-text);
+  background: var(--c-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========== Grid Background ========== */
+.kasadin-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--sp-2xl) var(--sp-lg);
+  position: relative;
+}
+
+.kasadin-bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 20%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 20%, transparent 70%);
+}
+
+.kasadin-bg-gradient {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(ellipse 60% 40% at 50% 0%, var(--c-glow), transparent);
+}
+
+/* ========== Typography ========== */
+.kasadin-h1 {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--sp-md);
+}
+
+.kasadin-h2 {
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.01em;
+  margin-bottom: var(--sp-md);
+}
+
+.kasadin-h3 {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  margin-bottom: var(--sp-sm);
+}
+
+.kasadin-body {
+  font-size: var(--text-base);
+  color: var(--c-text-2);
+  line-height: var(--leading);
+}
+
+.kasadin-caption {
+  font-size: var(--text-sm);
+  color: var(--c-text-3);
+  line-height: var(--leading);
+}
+
+.kasadin-mono {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+
+/* 淡蓝荧光笔高亮：像马克笔轻轻划过重点。一个模块最多一处。 */
+.kasadin-hl {
+  background: linear-gradient(transparent 58%, var(--c-hl) 58%, var(--c-hl) 94%, transparent 94%);
+  padding: 0 2px;
+}
+
+/* ========== Layout ========== */
+.kasadin-section {
+  margin-bottom: var(--sp-3xl);
+}
+
+.kasadin-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-lg);
+}
+
+.kasadin-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-lg);
+}
+
+.kasadin-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-md);
+}
+
+.kasadin-flex {
+  display: flex;
+  gap: var(--sp-md);
+  align-items: center;
+}
+
+.kasadin-flex-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+}
+
+.kasadin-center {
+  text-align: center;
+}
+
+/* ========== Cards ========== */
+.kasadin-card {
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  padding: var(--sp-lg);
+  background: var(--c-white);
+}
+
+.kasadin-card-flat {
+  border-radius: var(--r-md);
+  padding: var(--sp-lg);
+  background: var(--c-surface);
+}
+
+.kasadin-card-elevated {
+  border: 1px solid var(--c-border-light);
+  border-radius: var(--r-lg);
+  padding: var(--sp-xl);
+  background: var(--c-white);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.03);
+}
+
+/* ========== Feature Module (with character breakout) ========== */
+.kasadin-module {
+  position: relative;
+  border-radius: var(--r-xl);
+  padding: var(--sp-xl);
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--c-surface) 0%, var(--c-white) 100%);
+  border: 1px solid var(--c-border-light);
+}
+
+.kasadin-module-dark {
+  background: linear-gradient(135deg, var(--c-accent-strong) 0%, #263b49 100%);
+  color: var(--c-white);
+  border: none;
+}
+
+.kasadin-module-dark .kasadin-body { color: rgba(255, 255, 255, 0.7); }
+.kasadin-module-dark .kasadin-caption { color: rgba(255, 255, 255, 0.5); }
+
+.kasadin-module-character {
+  position: absolute;
+  bottom: -20px;
+  right: 20px;
+  width: 180px;
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.1));
+}
+
+.kasadin-module-mask {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 240px;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15));
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ========== Illustration Mask Container ========== */
+/* 抠好背景的插画放进圆角色块容器：容器 overflow hidden 当蒙版，
+   图片伸出容器的部分被圆角边裁掉——一部分露出、一部分被遮挡。
+   容器高度由 min-height 或网格同行内容撑起。 */
+.kasadin-illo {
+  position: relative;
+  border-radius: var(--r-lg);
+  background: var(--c-illo);
+  overflow: hidden;
+  min-height: 220px;
+}
+
+.kasadin-illo img {
+  position: absolute;
+  display: block;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.08));
+}
+
+/* 落位姿势：探入方向 = 被裁的边 */
+.kasadin-illo-br { right: -6%; bottom: -12%; width: 60%; }   /* 右下探入，底和右被裁 */
+.kasadin-illo-bl { left: -6%; bottom: -12%; width: 60%; }    /* 左下探入，底和左被裁 */
+.kasadin-illo-bc { left: 50%; transform: translateX(-50%); bottom: -10%; width: 55%; }  /* 底部站立，脚被裁 */
+
+/* 探出变体：色块只垫下半，角色头顶冒出色块顶边（外层不裁切）。
+   图底边与色块底边对齐，高出色块的部分自然露在外面。 */
+.kasadin-illo-pop {
+  position: relative;
+  min-height: 260px;
+}
+
+.kasadin-illo-pop .kasadin-illo-frame {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 68%;
+  border-radius: var(--r-lg);
+  background: var(--c-illo);
+}
+
+.kasadin-illo-pop img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 96%;
+  width: auto;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.08));
+}
+
+/* 半调网点装饰面：呼应插画的 screentone 语言。
+   绝对定位一小块放在色块容器角落或模块空白处，克制使用 */
+.kasadin-dots {
+  position: absolute;
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.16) 1.2px, transparent 1.3px);
+  background-size: 10px 10px;
+  pointer-events: none;
+}
+
+/* ========== Mockup: Chat Interface ========== */
+.kasadin-chat {
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--c-white);
+}
+
+.kasadin-chat-header {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-sm);
+  padding: var(--sp-md) var(--sp-lg);
+  border-bottom: 1px solid var(--c-border-light);
+  background: var(--c-surface);
+}
+
+.kasadin-chat-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.kasadin-chat-dot-red { background: #ff5f57; }
+.kasadin-chat-dot-yellow { background: #ffbd2e; }
+.kasadin-chat-dot-green { background: #28c840; }
+
+.kasadin-chat-title {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  margin-left: var(--sp-sm);
+  color: var(--c-text-3);
+}
+
+.kasadin-chat-body {
+  padding: var(--sp-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+}
+
+.kasadin-chat-msg {
+  max-width: 80%;
+  padding: var(--sp-md) var(--sp-lg);
+  border-radius: var(--r-md);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.kasadin-chat-user {
+  align-self: flex-end;
+  background: var(--c-accent-strong);
+  color: var(--c-white);
+  border-bottom-right-radius: var(--sp-xs);
+}
+
+.kasadin-chat-ai {
+  align-self: flex-start;
+  background: var(--c-surface);
+  color: var(--c-text);
+  border-bottom-left-radius: var(--sp-xs);
+}
+
+/* ========== Mockup: Platform Card ========== */
+.kasadin-platform-card {
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--c-white);
+}
+
+.kasadin-platform-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-sm);
+  padding: var(--sp-sm) var(--sp-md);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--c-white);
+}
+
+.kasadin-platform-bar-xhs { background: #ff2442; }
+.kasadin-platform-bar-dy { background: #1a1a1a; }
+.kasadin-platform-bar-bili { background: #00a1d6; }
+.kasadin-platform-bar-wx { background: #07c160; }
+
+.kasadin-platform-body {
+  padding: var(--sp-md);
+  font-size: var(--text-sm);
+}
+
+.kasadin-platform-field {
+  display: flex;
+  gap: var(--sp-sm);
+  padding: var(--sp-xs) 0;
+  border-bottom: 1px solid var(--c-border-light);
+  align-items: baseline;
+}
+
+.kasadin-platform-field:last-child { border-bottom: none; }
+
+.kasadin-platform-label {
+  font-size: var(--text-xs);
+  color: var(--c-text-3);
+  white-space: nowrap;
+  min-width: 48px;
+}
+
+.kasadin-platform-value {
+  font-size: var(--text-sm);
+  color: var(--c-text);
+}
+
+/* ========== Mockup: Terminal ========== */
+.kasadin-terminal {
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: #1a1a1a;
+  color: #e0e0e0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.7;
+}
+
+.kasadin-terminal-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px var(--sp-md);
+  background: #2a2a2a;
+}
+
+.kasadin-terminal-body {
+  padding: var(--sp-md);
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+.kasadin-terminal .t-green { color: #4ade80; }
+.kasadin-terminal .t-blue { color: #60a5fa; }
+.kasadin-terminal .t-yellow { color: #fbbf24; }
+.kasadin-terminal .t-dim { color: #666; }
+.kasadin-terminal .t-white { color: #fff; }
+
+/* ========== Tags ========== */
+.kasadin-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-xs);
+  padding: 3px 10px;
+  border-radius: var(--r-full);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.kasadin-tag-default {
+  background: var(--c-surface);
+  color: var(--c-text-2);
+}
+
+.kasadin-tag-accent {
+  background: var(--c-accent-strong);
+  color: var(--c-white);
+}
+
+.kasadin-tag-outline {
+  border: 1px solid var(--c-border);
+  color: var(--c-text-2);
+}
+
+.kasadin-tag-success {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.kasadin-tag-warning {
+  background: #fffbeb;
+  color: #d97706;
+}
+
+.kasadin-tag-blue {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+/* ========== Status Indicators ========== */
+.kasadin-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.kasadin-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.kasadin-status-ready .kasadin-status-dot { background: #22c55e; }
+.kasadin-status-pending .kasadin-status-dot { background: #f59e0b; }
+.kasadin-status-error .kasadin-status-dot { background: #ef4444; }
+
+/* ========== Badges / Pill Numbers ========== */
+.kasadin-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--r-full);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  background: var(--c-accent-strong);
+  color: var(--c-white);
+}
+
+.kasadin-pill-outline {
+  background: transparent;
+  border: 1.5px solid var(--c-border);
+  color: var(--c-text);
+}
+
+/* ========== Progress Steps ========== */
+.kasadin-steps {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.kasadin-step {
+  flex: 1;
+  text-align: center;
+  position: relative;
+}
+
+.kasadin-step-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  background: var(--c-accent-strong);
+  color: var(--c-white);
+  margin-bottom: var(--sp-sm);
+}
+
+.kasadin-step-num-outline {
+  background: transparent;
+  border: 2px solid var(--c-border);
+  color: var(--c-text-3);
+}
+
+.kasadin-step-connector {
+  position: absolute;
+  top: 18px;
+  left: calc(50% + 22px);
+  right: calc(-50% + 22px);
+  height: 1px;
+  background: var(--c-border);
+}
+
+.kasadin-step-label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.kasadin-step-desc {
+  font-size: var(--text-xs);
+  color: var(--c-text-3);
+  margin-top: 2px;
+}
+
+/* ========== Big Number Stat ========== */
+.kasadin-stat-num {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.kasadin-stat-label {
+  font-size: var(--text-sm);
+  color: var(--c-text-3);
+  margin-top: var(--sp-sm);
+}
+
+/* ========== Divider ========== */
+.kasadin-divider {
+  height: 1px;
+  background: var(--c-border-light);
+  margin: var(--sp-2xl) 0;
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 640px) {
+  .kasadin-page { padding: var(--sp-xl) var(--sp-md); }
+  .kasadin-grid-2, .kasadin-grid-3, .kasadin-grid-4 { grid-template-columns: 1fr; }
+  .kasadin-h1 { font-size: var(--text-2xl); }
+  .kasadin-h2 { font-size: var(--text-xl); }
+  .kasadin-module-character { width: 120px; }
+  .kasadin-illo { min-height: 180px; }
+  .kasadin-illo-pop { min-height: 220px; }
+  .kasadin-stat-num { font-size: 40px; }
+}
+
+@media (max-width: 480px) {
+  .kasadin-steps { flex-direction: column; gap: var(--sp-md); }
+  .kasadin-step-connector { display: none; }
+}
+
+  </style>
+  <style>
+    .theme-bar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:48px; }
+    .theme-id { display:flex; align-items:center; gap:12px; font-size:14px; color:var(--c-text-2); }
+    .theme-swatch { width:34px; height:34px; border-radius:10px; background:var(--c-accent); box-shadow:inset 0 0 0 1px rgba(0,0,0,.05); }
+    .theme-code { font:14px/1.4 var(--font-mono); color:var(--c-text-3); }
+    .hero { display:grid; grid-template-columns:1.06fr .94fr; gap:40px; align-items:center; min-height:390px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border-radius:999px; background:var(--c-accent-soft); color:var(--c-accent-strong); font-size:14px; font-weight:600; margin-bottom:18px; }
+    .eyebrow-dot { width:7px; height:7px; border-radius:50%; background:var(--c-accent); }
+    .hero-copy { max-width:520px; }
+    .hero-copy .kasadin-body { max-width:500px; }
+    .hero-visual { position:relative; min-height:330px; border-radius:28px; background:var(--c-illo); overflow:hidden; border:1px solid var(--c-border-light); }
+    .hero-visual::before { content:""; position:absolute; inset:0; background-image:radial-gradient(circle, rgba(20,40,50,.13) 1.2px, transparent 1.3px); background-size:12px 12px; mask-image:linear-gradient(120deg, #000, transparent 64%); }
+    .paper { position:absolute; width:240px; height:270px; top:38px; left:50%; transform:translateX(-50%) rotate(-2deg); border-radius:17px; background:#fff; border:1px solid var(--c-border); box-shadow:0 20px 50px rgba(28,55,72,.10); padding:28px 24px; }
+    .paper-line { height:8px; border-radius:99px; background:var(--c-border); margin-bottom:12px; }
+    .paper-line.dark { width:72%; height:14px; background:var(--c-text); margin-bottom:22px; }
+    .paper-line.blue { width:48%; background:var(--c-hl); }
+    .paper-card { margin-top:24px; height:72px; border-radius:12px; background:var(--c-surface); border:1px solid var(--c-border-light); padding:14px; }
+    .paper-card::before, .paper-card::after { content:""; display:block; height:7px; border-radius:99px; background:var(--c-border); margin-bottom:10px; }
+    .paper-card::after { width:62%; background:var(--c-accent-soft); }
+    .tiny-chip { position:absolute; right:22px; bottom:22px; padding:8px 12px; border-radius:10px; background:var(--c-accent-strong); color:white; font-size:14px; font-weight:600; box-shadow:0 10px 24px rgba(28,55,72,.12); }
+    .section-label { color:var(--c-accent-strong); font-size:14px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-bottom:8px; }
+    .demo-grid { display:grid; grid-template-columns:1.05fr .95fr; gap:24px; align-items:stretch; }
+    .result-card { height:100%; display:flex; flex-direction:column; justify-content:space-between; }
+    .result-list { display:flex; flex-direction:column; gap:12px; margin-top:20px; }
+    .result-item { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:13px 0; border-bottom:1px solid var(--c-border-light); font-size:14px; }
+    .result-item:last-child { border-bottom:none; }
+    .check { display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:50%; background:var(--c-accent-soft); color:var(--c-accent-strong); font-weight:800; }
+    .finish { display:flex; align-items:center; justify-content:space-between; gap:28px; padding:40px; }
+    .finish .kasadin-body { color:rgba(255,255,255,.76); }
+    .finish-action { flex:0 0 auto; border-radius:999px; padding:12px 18px; background:#fff; color:var(--c-accent-strong); font-size:14px; font-weight:700; }
+    @media (max-width:700px) {
+      .hero, .demo-grid { grid-template-columns:1fr; }
+      .hero { gap:24px; }
+      .hero-visual { min-height:300px; }
+      .theme-bar, .finish { align-items:flex-start; flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="kasadin-bg-gradient"></div>
+  <div class="kasadin-bg-grid"></div>
+  <main class="kasadin-page">
+    <div class="theme-bar">
+      <div class="theme-id">
+        <span class="theme-swatch"></span>
+        <div><strong>kasadin-html</strong><br><span>粉雾蓝 · 克制的淡蓝主题</span></div>
+      </div>
+      <span class="theme-code">accent #6E8FB6 · plate #DCEAF8 · highlight #C9DDF3</span>
+    </div>
+
+    <section class="kasadin-section hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>kasadin-html · 单页分享文档</div>
+        <h1 class="kasadin-h1">把复杂内容，整理成一份<span class="kasadin-hl">一眼能懂</span>的分享页</h1>
+        <p class="kasadin-body">白底、深灰字和轻微淡蓝只负责建立层级。真正让人看懂的，是具体标题、清晰流程和拟真的使用画面。</p>
+      </div>
+      <div class="hero-visual" aria-label="粉雾蓝单页文档示意图">
+        <div class="paper">
+          <div class="paper-line dark"></div>
+          <div class="paper-line"></div>
+          <div class="paper-line" style="width:84%"></div>
+          <div class="paper-line blue"></div>
+          <div class="paper-card"></div>
+        </div>
+        <div class="tiny-chip">2–3 屏读完</div>
+      </div>
+    </section>
+
+    <section class="kasadin-section">
+      <p class="section-label">Reading flow</p>
+      <h2 class="kasadin-h2">先给全局，再演示细节</h2>
+      <p class="kasadin-body" style="margin-bottom:28px">读者不需要猜流程。用四个步骤交代从材料到交付的完整路径。</p>
+      <div class="kasadin-steps">
+        <div class="kasadin-step">
+          <div class="kasadin-step-num">1</div><div class="kasadin-step-connector"></div>
+          <div class="kasadin-step-label">理解材料</div><div class="kasadin-step-desc">抓住读者任务</div>
+        </div>
+        <div class="kasadin-step">
+          <div class="kasadin-step-num">2</div><div class="kasadin-step-connector"></div>
+          <div class="kasadin-step-label">删掉噪音</div><div class="kasadin-step-desc">只留必要信息</div>
+        </div>
+        <div class="kasadin-step">
+          <div class="kasadin-step-num">3</div><div class="kasadin-step-connector"></div>
+          <div class="kasadin-step-label">搭建画面</div><div class="kasadin-step-desc">用界面代替解释</div>
+        </div>
+        <div class="kasadin-step">
+          <div class="kasadin-step-num">4</div>
+          <div class="kasadin-step-label">检查交付</div><div class="kasadin-step-desc">桌面与窄屏可读</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kasadin-section">
+      <p class="section-label">Realistic UI</p>
+      <h2 class="kasadin-h2">让读者直接看到它怎么工作</h2>
+      <div class="demo-grid">
+        <div class="kasadin-chat kasadin-card-elevated" style="padding:0">
+          <div class="kasadin-chat-header">
+            <span class="kasadin-chat-dot kasadin-chat-dot-red"></span><span class="kasadin-chat-dot kasadin-chat-dot-yellow"></span><span class="kasadin-chat-dot kasadin-chat-dot-green"></span>
+            <span class="kasadin-chat-title">内容整理助手</span>
+          </div>
+          <div class="kasadin-chat-body">
+            <div class="kasadin-chat-msg kasadin-chat-user">把这份产品材料做成一页，重点讲清使用流程。</div>
+            <div class="kasadin-chat-msg kasadin-chat-ai">我会先压缩成 4 个模块，再用步骤条和已填写的结果卡片来展示。</div>
+            <div class="kasadin-chat-msg kasadin-chat-ai">配色使用 粉雾蓝，蓝色只落在关键节点与高亮。</div>
+          </div>
+        </div>
+        <div class="kasadin-card-elevated result-card">
+          <div>
+            <span class="kasadin-tag kasadin-tag-default">交付检查</span>
+            <div class="result-list">
+              <div class="result-item"><span>正文不小于 14px</span><span class="check">✓</span></div>
+              <div class="result-item"><span>模块不超过 5 个</span><span class="check">✓</span></div>
+              <div class="result-item"><span>移动端无横向溢出</span><span class="check">✓</span></div>
+              <div class="result-item"><span>蓝色来自同一色阶</span><span class="check">✓</span></div>
+            </div>
+          </div>
+          <div class="kasadin-status kasadin-status-ready"><span class="kasadin-status-dot"></span>可直接分享</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kasadin-module kasadin-module-dark finish">
+      <div><h2 class="kasadin-h2">颜色只负责气质，内容负责说服。</h2><p class="kasadin-body">选定一档淡蓝后，让整份文档保持同一个明度关系。</p></div>
+      <div class="finish-action">使用 kasadin-html</div>
+    </section>
+  </main>
+</body>
+</html>

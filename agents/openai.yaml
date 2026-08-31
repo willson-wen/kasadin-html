@@ -1,0 +1,5 @@
+interface:
+  display_name: "kasadin-html"
+  short_description: "制作克制粉雾蓝主题、拟真界面和纸张质感的单页 HTML 分享文档"
+  brand_color: "#6E8FB6"
+  default_prompt: "使用 $kasadin-html，把提供的材料整理成一份粉雾蓝、2–3 屏内可读完的单页 HTML 分享文档。"
